@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { LogIn, Lock, Mail } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 
@@ -9,13 +9,17 @@ const SignIn = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  const navigate = useNavigate();
 
   const validateEmail = (email: string) => {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   };
 
-  const handleSignIn = () => {
+  const handleSignIn = async () => {
+    setError('');
+    
     if (!email || !password) {
       setError('Please enter both email and password.');
       return;
@@ -24,11 +28,29 @@ const SignIn = () => {
       setError('Please enter a valid email address.');
       return;
     }
-    setError('');
-    toast({
-      title: 'Sign in successful!',
-      description: 'Welcome back to PrintForge.',
-    });
+    
+    setIsLoading(true);
+    
+    try {
+      // Check localStorage for user
+      const users = JSON.parse(localStorage.getItem('printforge_users') || '[]');
+      const user = users.find((u: any) => u.email === email);
+      
+      if (user) {
+        localStorage.setItem('printforge_current_user', JSON.stringify(user));
+        toast({
+          title: 'Sign in successful!',
+          description: 'Welcome back to PrintForge.',
+        });
+        navigate('/');
+      } else {
+        setError('Invalid email or password.');
+      }
+    } catch (err) {
+      setError('Something went wrong. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -87,9 +109,10 @@ const SignIn = () => {
 
         <Button
           onClick={handleSignIn}
+          disabled={isLoading}
           className="w-full gradient-glow text-primary-foreground font-semibold py-5 mt-4"
         >
-          Sign In
+          {isLoading ? 'Signing In...' : 'Sign In'}
         </Button>
 
         <div className="flex items-center w-full my-6">
