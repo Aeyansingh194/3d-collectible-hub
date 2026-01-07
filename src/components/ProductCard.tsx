@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ShoppingCart, Eye } from 'lucide-react';
+import { ShoppingCart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useCart, Product } from '@/contexts/CartContext';
 import { useToast } from '@/hooks/use-toast';
@@ -39,27 +39,6 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
             alt={product.name}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
           />
-          
-          {/* Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-          
-          {/* Quick Actions */}
-          <div className="absolute inset-0 flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            <Button
-              size="icon"
-              variant="secondary"
-              className="bg-card/90 backdrop-blur-sm hover:bg-primary hover:text-primary-foreground"
-            >
-              <Eye className="h-5 w-5" />
-            </Button>
-            <Button
-              size="icon"
-              onClick={handleAddToCart}
-              className="gradient-glow text-primary-foreground hover:scale-110 transition-transform"
-            >
-              <ShoppingCart className="h-5 w-5" />
-            </Button>
-          </div>
 
           {/* Category Badge */}
           <div className="absolute top-3 left-3">

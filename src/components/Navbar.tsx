@@ -1,9 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShoppingCart, Menu, X, Box } from 'lucide-react';
+import { ShoppingCart, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useCart } from '@/contexts/CartContext';
 import { motion, AnimatePresence } from 'framer-motion';
+import logo from '@/assets/logo.png';
 
 export function Navbar() {
   const { totalItems, setIsCartOpen } = useCart();
@@ -22,11 +23,9 @@ export function Navbar() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
-            <div className="w-10 h-10 gradient-glow rounded-lg flex items-center justify-center">
-              <Box className="w-6 h-6 text-primary-foreground" />
-            </div>
+            <img src={logo} alt="PICKAXE.LAB" className="w-10 h-10 object-contain" />
             <span className="font-display text-xl font-bold text-gradient hidden sm:block">
-              PrintForge
+              PICKAXE.LAB
             </span>
           </Link>
 
