@@ -1,25 +1,26 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FlickeringGrid } from '@/components/ui/flickering-grid';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
+import heroBg from '@/assets/hero-bg.mp4';
 
 export function HeroSection() {
   return (
     <div className="min-h-screen relative overflow-hidden">
-      {/* Flickering Grid Background */}
-      <FlickeringGrid
-        className="absolute inset-0 z-0"
-        squareSize={4}
-        gridGap={6}
-        color="rgb(249, 115, 22)"
-        maxOpacity={0.15}
-        flickerChance={0.1}
-      />
+      {/* Video Background */}
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="absolute inset-0 w-full h-full object-cover z-0"
+      >
+        <source src={heroBg} type="video/mp4" />
+      </video>
 
       {/* Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background/60 to-background z-10" />
+      <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/70 to-background z-10" />
 
       {/* Content */}
       <div className="relative z-20 container mx-auto px-6 pt-32 pb-20">

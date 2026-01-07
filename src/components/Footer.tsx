@@ -1,12 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Box, Twitter, Instagram, Github, Mail } from 'lucide-react';
+import { Twitter, Instagram, Github, Mail } from 'lucide-react';
+import logo from '@/assets/logo.png';
 
 const socialLinks = [
   { icon: Twitter, href: '#', label: 'Twitter' },
   { icon: Instagram, href: '#', label: 'Instagram' },
   { icon: Github, href: '#', label: 'GitHub' },
-  { icon: Mail, href: 'mailto:contact@printforge.com', label: 'Email' },
+  { icon: Mail, href: 'mailto:contact@pickaxe.lab', label: 'Email' },
 ];
 
 const navLinks = [
@@ -25,7 +26,7 @@ export function Footer() {
             <div className="space-y-2 flex flex-col items-center flex-1">
               <div className="flex items-center gap-2">
                 <span className="font-display text-3xl font-bold text-gradient">
-                  PrintForge
+                  PICKAXE.LAB
                 </span>
               </div>
               <p className="text-muted-foreground font-medium text-center w-full max-w-sm px-4">
@@ -70,7 +71,7 @@ export function Footer() {
         {/* Bottom Section */}
         <div className="mt-20 flex flex-col gap-2 items-center justify-center md:flex-row md:items-center md:justify-between">
           <p className="text-sm text-muted-foreground text-center md:text-left">
-            © {new Date().getFullYear()} PrintForge. All rights reserved.
+            © {new Date().getFullYear()} PICKAXE.LAB. All rights reserved.
           </p>
           <p className="text-sm text-muted-foreground">
             Crafted with passion for collectors
@@ -83,14 +84,12 @@ export function Footer() {
         className="bg-gradient-to-b from-foreground/10 via-foreground/5 to-transparent bg-clip-text text-transparent leading-none absolute left-1/2 -translate-x-1/2 bottom-32 font-display font-extrabold tracking-tighter pointer-events-none select-none text-center"
         style={{ fontSize: 'clamp(3rem, 12vw, 10rem)', maxWidth: '95vw' }}
       >
-        PRINTFORGE
+        PICKAXE.LAB
       </div>
 
       {/* Bottom Logo */}
-      <div className="absolute bottom-20 backdrop-blur-sm rounded-2xl bg-card/60 left-1/2 border-2 border-border hover:border-primary duration-400 flex items-center justify-center p-3 -translate-x-1/2 z-10 drop-shadow-[0_0px_20px_rgba(249,115,22,0.3)]">
-        <div className="w-12 h-12 md:w-16 md:h-16 gradient-glow rounded-xl flex items-center justify-center shadow-lg">
-          <Box className="w-8 h-8 md:w-10 md:h-10 text-primary-foreground" />
-        </div>
+      <div className="absolute bottom-20 backdrop-blur-sm rounded-2xl bg-card/60 left-1/2 border-2 border-border hover:border-primary duration-400 flex items-center justify-center p-3 -translate-x-1/2 z-10 drop-shadow-[0_0px_20px_hsl(var(--primary)/0.3)]">
+        <img src={logo} alt="PICKAXE.LAB" className="w-12 h-12 md:w-16 md:h-16 object-contain" />
       </div>
 
       {/* Bottom Line */}
