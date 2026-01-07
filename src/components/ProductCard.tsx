@@ -49,21 +49,21 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
         </div>
 
         {/* Content */}
-        <div className="p-5">
-          <h3 className="font-display font-semibold text-lg mb-2 line-clamp-1 group-hover:text-primary transition-colors">
+        <div className="p-4 md:p-5">
+          <h3 className="font-display font-semibold text-base md:text-lg mb-2 line-clamp-1 group-hover:text-primary transition-colors">
             {product.name}
           </h3>
-          <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
+          <p className="text-muted-foreground text-xs md:text-sm mb-3 md:mb-4 line-clamp-2">
             {product.description}
           </p>
-          <div className="flex items-center justify-between">
-            <span className="font-display text-2xl font-bold text-primary">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-display text-xl md:text-2xl font-bold text-primary">
               ${product.price}
             </span>
             <Button
               onClick={handleAddToCart}
               size="sm"
-              className="gradient-glow text-primary-foreground"
+              className="gradient-glow text-primary-foreground text-xs md:text-sm"
             >
               Add to Cart
             </Button>

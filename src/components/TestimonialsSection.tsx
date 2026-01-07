@@ -4,38 +4,38 @@ import { motion } from 'framer-motion';
 const testimonials = [
   {
     text: "The quality of these 3D prints is absolutely incredible. The Darth Vader bust looks like it came straight from a movie prop studio!",
-    image: "https://randomuser.me/api/portraits/men/1.jpg",
-    name: "Alex Rivera",
+    image: "https://randomuser.me/api/portraits/men/77.jpg",
+    name: "Arjun Sharma",
     role: "Star Wars Collector",
   },
   {
     text: "My piston lamp is the centerpiece of my office. Everyone asks where I got it. Absolutely stunning craftsmanship.",
-    image: "https://randomuser.me/api/portraits/women/2.jpg",
-    name: "Sarah Chen",
+    image: "https://randomuser.me/api/portraits/women/79.jpg",
+    name: "Priya Patel",
     role: "Interior Designer",
   },
   {
     text: "Fast shipping and the packaging was perfect. The Minecraft ore lamp exceeded my expectations!",
-    image: "https://randomuser.me/api/portraits/men/3.jpg",
-    name: "Marcus Johnson",
+    image: "https://randomuser.me/api/portraits/men/32.jpg",
+    name: "Rahul Verma",
     role: "Gaming Enthusiast",
   },
   {
     text: "I've bought from many 3D print shops, but the detail and finish quality here is unmatched. Will definitely order again!",
-    image: "https://randomuser.me/api/portraits/women/4.jpg",
-    name: "Emily Watson",
+    image: "https://randomuser.me/api/portraits/women/63.jpg",
+    name: "Ananya Gupta",
     role: "Model Kit Builder",
   },
   {
     text: "The brake caliper lamp with the glowing rotor effect is mind-blowing. Perfect gift for any car enthusiast.",
-    image: "https://randomuser.me/api/portraits/men/5.jpg",
-    name: "David Park",
+    image: "https://randomuser.me/api/portraits/men/45.jpg",
+    name: "Vikram Singh",
     role: "Automotive Engineer",
   },
   {
     text: "Customer service was amazing. They helped me choose the perfect piece for my collection. Highly recommend!",
-    image: "https://randomuser.me/api/portraits/women/6.jpg",
-    name: "Lisa Martinez",
+    image: "https://randomuser.me/api/portraits/women/44.jpg",
+    name: "Deepika Reddy",
     role: "Art Collector",
   },
 ];
@@ -57,7 +57,7 @@ const TestimonialsColumn = ({
   className?: string;
 }) => {
   return (
-    <div className={className}>
+    <div className={`w-full max-w-xs ${className}`}>
       <motion.div
         animate={{ translateY: "-50%" }}
         transition={{
@@ -66,27 +66,27 @@ const TestimonialsColumn = ({
           ease: "linear",
           repeatType: "loop",
         }}
-        className="flex flex-col gap-6 pb-6"
+        className="flex flex-col gap-4 md:gap-6 pb-4 md:pb-6"
       >
       {[...Array(2)].map((_, idx) => (
           <React.Fragment key={idx}>
             {items.map((testimonial, i) => (
               <div
-                className="p-6 rounded-2xl border border-border bg-card shadow-lg shadow-primary/5"
+                className="p-4 md:p-6 rounded-2xl border border-border bg-card shadow-lg shadow-primary/5"
                 key={`${idx}-${i}`}
               >
-                <p className="text-foreground/90 leading-relaxed">{testimonial.text}</p>
-                <div className="flex items-center gap-3 mt-5">
+                <p className="text-foreground/90 leading-relaxed text-sm md:text-base">{testimonial.text}</p>
+                <div className="flex items-center gap-3 mt-4 md:mt-5">
                   <img
                     src={testimonial.image}
                     alt={testimonial.name}
-                    className="h-10 w-10 rounded-full ring-2 ring-primary/20"
+                    className="h-8 w-8 md:h-10 md:w-10 rounded-full ring-2 ring-primary/20"
                   />
                   <div className="flex flex-col">
-                    <span className="font-semibold tracking-tight leading-5">
+                    <span className="font-semibold tracking-tight leading-5 text-sm md:text-base">
                       {testimonial.name}
                     </span>
-                    <span className="text-sm text-muted-foreground leading-5">
+                    <span className="text-xs md:text-sm text-muted-foreground leading-5">
                       {testimonial.role}
                     </span>
                   </div>
@@ -106,27 +106,27 @@ export function TestimonialsSection() {
   const thirdColumn = testimonials.slice(4, 6);
 
   return (
-    <section className="py-24 bg-secondary/30 relative overflow-hidden">
-      <div className="container mx-auto px-6">
+    <section className="py-16 md:py-24 bg-secondary/30 relative overflow-hidden">
+      <div className="container mx-auto px-4 md:px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="flex flex-col items-center justify-center max-w-xl mx-auto text-center mb-16"
+          className="flex flex-col items-center justify-center max-w-xl mx-auto text-center mb-10 md:mb-16"
         >
-          <span className="inline-block px-4 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-4">
+          <span className="inline-block px-3 md:px-4 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs md:text-sm font-medium mb-4">
             Testimonials
           </span>
-          <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight mb-4">
+          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-4">
             What Our <span className="text-gradient">Collectors</span> Say
           </h2>
-          <p className="text-muted-foreground text-lg">
+          <p className="text-muted-foreground text-base md:text-lg">
             Join hundreds of satisfied collectors who've found their perfect pieces
           </p>
         </motion.div>
 
-        <div className="flex justify-center gap-6 [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)] max-h-[600px] overflow-hidden">
+        <div className="flex justify-center gap-4 md:gap-6 [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)] max-h-[500px] md:max-h-[600px] overflow-hidden">
           <TestimonialsColumn items={firstColumn} duration={18} />
           <TestimonialsColumn items={secondColumn} className="hidden md:block" duration={22} />
           <TestimonialsColumn items={thirdColumn} className="hidden lg:block" duration={20} />
